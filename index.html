@@ -159,6 +159,14 @@ header{position:relative}
     header:has(.motion input:checked) :is(svg>g,svg>path,h1 em){animation-play-state:paused}
   }
 }
+@media (prefers-reduced-motion:no-preference) and (any-pointer:fine){
+  header svg{
+    pointer-events:none;
+    translate:var(--follow-x,0px) var(--follow-y,0px);
+    rotate:var(--tilt-axis,0 1 0) var(--tilt,0deg);
+    transition:translate .32s ease-out,rotate .32s ease-out;
+  }
+}
 </style></head>
 <body>
 <nav id="home"><a class="logo" href="#home" aria-label="Siddharth Dabhade">SD<span>.</span></a>
@@ -205,4 +213,33 @@ header{position:relative}
 <section id="contact"><h2>Get in <em>touch</em></h2>
 <a class="email" href="mailto:siddharthdabhade415@gmail.com">siddharthdabhade415@gmail.com ↗</a>
 <div class="links"><a href="https://github.com/Siddabhade2003">GitHub ↗</a><a href="https://linkedin.com/in/siddharthdabhade1203">LinkedIn ↗</a></div></section>
-</main><footer>© Siddharth Dabhade<a href="#home">Back to top ↑</a></footer></body></html>
+</main><footer>© Siddharth Dabhade<a href="#home">Back to top ↑</a></footer><script>
+(() => {
+  const hero = document.querySelector('header');
+  const ring = hero.querySelector('svg');
+  const pause = hero.querySelector('.motion input');
+  const enabled = matchMedia('(prefers-reduced-motion:no-preference) and (any-pointer:fine)');
+  function reset() {
+    for (const key of ['--follow-x','--follow-y','--tilt-axis','--tilt']) {
+      ring.style.removeProperty(key);
+    }
+  }
+  hero.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || pause.checked || !enabled.matches) return;
+    const box = hero.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width * 2 - 1;
+    const y = (event.clientY - box.top) / box.height * 2 - 1;
+    const range = Math.min(42, box.width * .04);
+    ring.style.setProperty('--follow-x', x * range + 'px');
+    ring.style.setProperty('--follow-y', y * range * .8 + 'px');
+    ring.style.setProperty('--tilt-axis', (-y || .0001) + ' ' + x + ' 0');
+    ring.style.setProperty('--tilt', Math.min(16, Math.hypot(x,y) * 14) + 'deg');
+  });
+  hero.addEventListener('pointerleave', reset);
+  hero.addEventListener('pointercancel', reset);
+  window.addEventListener('blur', reset);
+  pause.addEventListener('change', reset);
+  enabled.addEventListener('change', reset);
+})();
+</script>
+</body></html>
