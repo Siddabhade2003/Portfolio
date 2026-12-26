@@ -102,6 +102,32 @@ header p{font-size:17px}
     }
   }
 }
+
+/* Project illustrations and navigation */
+nav .links a:last-child,.btn{border-radius:100px;font-weight:600}
+nav .links a:last-child{border:1px solid #bdb1e3;padding:7px 15px}
+.btn{box-shadow:0 7px 18px #5932bd29}
+header small::before{content:"";display:inline-block;width:24px;height:2px;background:currentColor;vertical-align:middle;margin-right:10px}
+header svg{filter:drop-shadow(0 13px 19px #7548ec20)}
+article{--pad:clamp(20px,3vw,32px);padding:var(--pad);overflow:hidden;border-radius:24px;box-shadow:inset 0 0 0 1px #2415490d}
+article figure{margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 24px;overflow:hidden;background:radial-gradient(#221a5117 1px,transparent 1.2px) 0 0/15px 15px,linear-gradient(135deg,#ffffff18,transparent);border-bottom:1px solid #24154912}
+figure .preview{display:block;width:100%;max-width:none;height:auto;filter:drop-shadow(0 9px 11px #1b174221)}
+article h3{margin-top:9px}
+article a{align-items:center}
+article p{margin:14px 0 22px}
+.stack{display:flex;gap:6px;flex-wrap:wrap}
+.stack span{font-size:12px;border-radius:20px;padding:4px 11px;background:#ffffffab}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .preview{transition:transform .45s ease;transform-origin:bottom}
+  article:hover .preview{transform:scale(1.045)}
+}
+@media(max-width:400px){
+  nav .links{gap:12px}
+  nav .links a:last-child{padding:6px 10px}
+  header .links{gap:12px}
+  .btn{padding:12px}
+}
 </style></head>
 <body>
 <nav id="home"><a class="logo" href="#home" aria-label="Siddharth Dabhade">SD<span>.</span></a>
@@ -117,10 +143,18 @@ header p{font-size:17px}
 <path fill="#eb501f" d="M0 -32 Q3 -3 32 0 Q3 3 0 32 Q-3 3 -32 0 Q-3 -3 0 -32"/></svg>
 </header>
 <section id="projects"><h2>Selected <em>work</em></h2><div class="grid">
-<article><small>01 &nbsp; / &nbsp; GitHub</small><br><h3><a href="https://github.com/Siddabhade2003/LMS">Learning platform<span>↗</span></a></h3><p>Students can run C, C++, Java and Python in the browser while working through courses. I built the REST APIs for course and user management.</p><div>Java · Spring Boot · React · MySQL</div></article>
-<article><small>02 &nbsp; / &nbsp; GitHub</small><br><h3><a href="https://github.com/Siddabhade2003/Chat-App">Real-time chat<span>↗</span></a></h3><p>A messaging app where multiple users can exchange messages and emoji in real time. I integrated Firebase for message delivery.</p><div>MongoDB · Express · React · Node.js · Firebase</div></article>
-<article><small>03 &nbsp; / &nbsp; GitHub</small><br><h3><a href="https://github.com/Siddabhade2003/Flutter-Assignment">Task planner<span>↗</span></a></h3><p>A mobile app for adding, completing and removing tasks. I used BLoC to manage task state across light and dark themes.</p><div>Flutter · Dart · BLoC</div></article>
-<article><small>04 &nbsp; / &nbsp; GitHub</small><br><h3><a href="https://github.com/Siddabhade2003/Notes-Management-System">Notes manager<span>↗</span></a></h3><p>A Spring Boot application for storing, editing and retrieving notes through a REST API backed by MySQL.</p><div>Java · Spring Boot · MySQL</div></article>
+<article>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" class="preview" aria-hidden="true"><rect x="65" y="30" width="350" height="220" rx="15" fill="#211d43"/><circle cx="87" cy="50" r="4" fill="#ff844d"/><circle cx="102" cy="50" r="4" fill="#ffcf64"/><circle cx="117" cy="50" r="4" fill="#6be7bc"/><text x="198" y="55" fill="#cec6fc" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold">Main.java</text><rect x="80" y="70" width="320" height="165" rx="8" fill="#302b55"/><text xml:space="preserve" x="98" y="100" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#6be7bc">class Main {</text><text xml:space="preserve" x="98" y="124" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#fdabdf">    void greet() {</text><text xml:space="preserve" x="98" y="148" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="white">        System.out.println("Hi");</text><text xml:space="preserve" x="98" y="172" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="white">    }</text><text xml:space="preserve" x="98" y="196" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#6be7bc">}</text><rect x="270" y="168" width="170" height="54" rx="14" fill="#7548ec"/><circle cx="295" cy="195" r="12" fill="white"/><path fill="#7548ec" d="M292 189l9 6-9 6Z"/><text x="316" y="200" fill="white" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold">Run code</text></svg></figure>
+<small>01 &nbsp; / &nbsp; GitHub</small><h3><a href="https://github.com/Siddabhade2003/LMS">Learning platform<span>↗</span></a></h3><p>Students can run C, C++, Java and Python in the browser while working through courses. I built the REST APIs for course and user management.</p><div class="stack"><span>Java</span><span>Spring Boot</span><span>React</span><span>MySQL</span></div></article>
+<article>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" class="preview" aria-hidden="true"><rect x="90" y="24" width="300" height="240" rx="22" fill="white"/><circle cx="123" cy="56" r="17" fill="#211d43"/><text x="116" y="61" fill="white" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold">A</text><circle cx="136" cy="67" r="6" fill="#16be90"/><text x="153" y="61" fill="#211d43" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold">Aarav</text><rect x="111" y="86" width="205" height="38" rx="16" fill="#eeedf7"/><text x="128" y="110" fill="#211d43" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold">Demo at four?</text><rect x="185" y="135" width="227" height="44" rx="18" fill="#00675c"/><text x="203" y="162" fill="white" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold">Yes! See you then.</text><rect x="111" y="192" width="74" height="30" rx="15" fill="#eeedf7"/><circle cx="134" cy="207" r="4" fill="#817d9a"/><circle cx="148" cy="207" r="4" fill="#817d9a"/><circle cx="162" cy="207" r="4" fill="#817d9a"/><circle cx="390" cy="177" r="20" fill="#ffcf64"/><path d="M382 179q8 10 16 0" stroke="#211d43" stroke-width="2" fill="none"/><circle cx="384" cy="172" r="2" fill="#211d43"/><circle cx="396" cy="172" r="2" fill="#211d43"/></svg></figure>
+<small>02 &nbsp; / &nbsp; GitHub</small><h3><a href="https://github.com/Siddabhade2003/Chat-App">Real-time chat<span>↗</span></a></h3><p>A messaging app where multiple users can exchange messages and emoji in real time. I integrated Firebase for message delivery.</p><div class="stack"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span><span>Firebase</span></div></article>
+<article>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" class="preview" aria-hidden="true"><rect x="128" y="14" width="224" height="304" rx="30" fill="#211d43"/><rect x="135" y="21" width="210" height="304" rx="24" fill="#fffaf2"/><rect x="211" y="29" width="58" height="7" rx="8" fill="#211d43"/><text x="153" y="72" fill="#211d43" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="bold">Today</text><circle cx="306" cy="63" r="16" fill="#ff844d"/><text x="298" y="69" fill="#211d43" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold">+</text><rect x="146" y="91" width="188" height="40" rx="10" fill="#f4eee8"/><circle cx="166" cy="111" r="10" fill="#16835f"/><path d="M160 111l4 4 8 -9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/><text x="184" y="116" fill="#211d43" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold">Plan the week</text><rect x="146" y="139" width="188" height="40" rx="10" fill="#ffdfb7"/><circle cx="166" cy="159" r="10" fill="white"/><text x="184" y="164" fill="#211d43" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold">Review designs</text><rect x="146" y="187" width="188" height="40" rx="10" fill="#f4eee8"/><circle cx="166" cy="207" r="10" fill="white"/><text x="184" y="212" fill="#211d43" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold">Ship updates</text><g transform="rotate(-9 110 115)"><rect x="58" y="96" width="81" height="42" rx="14" fill="#211d43"/><text x="76" y="123" fill="white" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold">1 / 3</text></g></svg></figure>
+<small>03 &nbsp; / &nbsp; GitHub</small><h3><a href="https://github.com/Siddabhade2003/Flutter-Assignment">Task planner<span>↗</span></a></h3><p>A mobile app for adding, completing and removing tasks. I used BLoC to manage task state across light and dark themes.</p><div class="stack"><span>Flutter</span><span>Dart</span><span>BLoC</span></div></article>
+<article>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" class="preview" aria-hidden="true"><g transform="rotate(-12 210 135)"><rect x="93" y="39" width="224" height="185" rx="16" fill="#ec8cbb"/></g><g transform="rotate(10 270 145)"><rect x="178" y="42" width="209" height="183" rx="16" fill="#ffc955"/></g><rect x="129" y="26" width="225" height="224" rx="15" fill="white"/><rect x="155" y="52" width="73" height="21" rx="10" fill="#fdd5e8"/><text x="166" y="67" fill="#d32f79" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold">IDEAS</text><text x="155" y="104" fill="#211d43" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="bold">Project notes</text><rect x="155" y="124" width="154" height="7" rx="8" fill="#dbd8e7"/><rect x="155" y="143" width="123" height="7" rx="8" fill="#dbd8e7"/><rect x="155" y="162" width="139" height="7" rx="8" fill="#dbd8e7"/><rect x="155" y="181" width="70" height="7" rx="8" fill="#dbd8e7"/><g transform="rotate(35 331 144)"><rect x="321" y="68" width="20" height="131" rx="4" fill="#d32f79"/><rect x="321" y="82" width="20" height="10" rx="0" fill="#211d43"/><path d="M321 198h20l-10 24Z" fill="#211d43"/></g></svg></figure>
+<small>04 &nbsp; / &nbsp; GitHub</small><h3><a href="https://github.com/Siddabhade2003/Notes-Management-System">Notes manager<span>↗</span></a></h3><p>A Spring Boot application for storing, editing and retrieving notes through a REST API backed by MySQL.</p><div class="stack"><span>Java</span><span>Spring Boot</span><span>MySQL</span></div></article>
 </div></section>
 <section id="about" class="split"><h2>About <em>me</em></h2><div>
 <h3>From API to interface</h3>
