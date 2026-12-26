@@ -57,7 +57,7 @@ footer{padding:24px 0}
 @media(max-width:760px){
 header,.split,.grid{grid-template-columns:1fr;gap:28px}
 section,header{padding-block:44px}
-svg{width:78%;max-width:320px;margin:auto}
+svg{width:100%;max-width:380px;margin:auto}
 h1{font-size:17vw}
 article{padding:22px}
 h3{font-size:28px}
@@ -125,7 +125,7 @@ article p{margin:14px 0 22px}
   .btn{padding:12px}
 }
 
-/* Keep the rotating artwork centred on the SVG viewBox. */
+/* Interactive desk illustration */
 header{position:relative}
 .motion{display:none}
 /* The wrist turns around the base of the palm. */
@@ -140,7 +140,9 @@ header{position:relative}
 }
 @keyframes breathe{50%{transform:translateY(-3px)}}
 @keyframes float{50%{transform:translateY(-9px)}}
-@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(5px)}35%{opacity:1}100%{opacity:0;transform:translateY(-15px)}}
+@keyframes cursorBlink{50%{opacity:0}}
+@keyframes sway{50%{transform:rotate(5deg)}}
 @keyframes sparkle{
   0%,100%{transform:scale(1)}
   50%{transform:scale(.74) rotate(45deg)}
@@ -148,7 +150,10 @@ header{position:relative}
 @keyframes colourShift{to{background-position:100% 50%}}
 @supports selector(header:has(input:checked)){
   @media (prefers-reduced-motion:no-preference){
-    header .orbit{transform-box:view-box;transform-origin:50% 50%;animation:orbit 36s linear infinite}
+    .widget{animation:float 4.2s ease-in-out infinite}
+    .caret{animation:cursorBlink 1.3s steps(1) infinite}
+    .steam{animation:steam 3.1s ease-out infinite}
+    .leaves{transform-box:fill-box;transform-origin:bottom center;animation:sway 5s ease-in-out infinite}
     header .twinkle{transform-box:fill-box;transform-origin:center;animation:sparkle 4.8s ease-in-out infinite}
     .developer{animation:breathe 4.6s ease-in-out infinite}
     .wave{transform-box:fill-box;transform-origin:50% 84%;animation:hello 6s ease-in-out infinite}
@@ -156,7 +161,7 @@ header{position:relative}
     .gaze{transform:translate(var(--eye-x,0px),var(--eye-y,0px));transition:transform .18s ease-out}
     .buddy{animation:float 3.8s ease-in-out infinite;transition:scale .24s ease-out;transform-origin:center;transform-box:fill-box}
     body:not(:has(.motion input:checked)) article:is(:hover,:focus-within) .buddy{scale:1.12}
-    body:has(.motion input:checked) :is(.orbit,.twinkle,h1 em,.developer,.blink,.wave,.buddy){animation-play-state:paused}
+    body:has(.motion input:checked) :is(.widget,.caret,.steam,.leaves,.twinkle,h1 em,.developer,.blink,.wave,.buddy){animation-play-state:paused}
     @supports (background-clip:text){
       @media screen and (forced-colors:none){
         h1 em{
@@ -192,17 +197,36 @@ header{position:relative}
 <p>I build web applications with Java, Spring Boot and React, from browser-based coding tools to real-time chat.</p>
 <div class="links"><a class="btn" href="#projects">View my work ↓</a><a href="assets/Siddharth_Dabhade_Resume.pdf">Résumé (PDF) ↗</a></div></div>
 <svg viewBox="-265 -265 530 530" aria-hidden="true">
-<defs><ellipse id="ring" cx="116" rx="73" ry="150" transform="rotate(32 116 0)"/></defs>
-<g class="orbit" fill="none" stroke="currentColor" stroke-width="1.15"><use stroke="hsl(194 80% 42%)" href="#ring" transform="rotate(0.00)"/><use stroke="hsl(198 80% 42%)" href="#ring" transform="rotate(4.74)"/><use stroke="hsl(203 80% 42%)" href="#ring" transform="rotate(9.47)"/><use stroke="hsl(209 80% 42%)" href="#ring" transform="rotate(14.21)"/><use stroke="hsl(215 80% 42%)" href="#ring" transform="rotate(18.95)"/><use stroke="hsl(221 80% 42%)" href="#ring" transform="rotate(23.68)"/><use stroke="hsl(228 80% 42%)" href="#ring" transform="rotate(28.42)"/><use stroke="hsl(234 80% 42%)" href="#ring" transform="rotate(33.16)"/><use stroke="hsl(241 80% 42%)" href="#ring" transform="rotate(37.89)"/><use stroke="hsl(249 80% 42%)" href="#ring" transform="rotate(42.63)"/><use stroke="hsl(256 80% 42%)" href="#ring" transform="rotate(47.37)"/><use stroke="hsl(263 80% 42%)" href="#ring" transform="rotate(52.11)"/><use stroke="hsl(270 80% 42%)" href="#ring" transform="rotate(56.84)"/><use stroke="hsl(277 80% 42%)" href="#ring" transform="rotate(61.58)"/><use stroke="hsl(285 80% 42%)" href="#ring" transform="rotate(66.32)"/><use stroke="hsl(292 80% 42%)" href="#ring" transform="rotate(71.05)"/><use stroke="hsl(298 80% 42%)" href="#ring" transform="rotate(75.79)"/><use stroke="hsl(305 80% 42%)" href="#ring" transform="rotate(80.53)"/><use stroke="hsl(311 80% 42%)" href="#ring" transform="rotate(85.26)"/><use stroke="hsl(317 80% 42%)" href="#ring" transform="rotate(90.00)"/><use stroke="hsl(323 80% 42%)" href="#ring" transform="rotate(94.74)"/><use stroke="hsl(328 80% 42%)" href="#ring" transform="rotate(99.47)"/><use stroke="hsl(332 80% 42%)" href="#ring" transform="rotate(104.21)"/><use stroke="hsl(337 80% 42%)" href="#ring" transform="rotate(108.95)"/><use stroke="hsl(340 80% 42%)" href="#ring" transform="rotate(113.68)"/><use stroke="hsl(344 80% 42%)" href="#ring" transform="rotate(118.42)"/><use stroke="hsl(346 80% 42%)" href="#ring" transform="rotate(123.16)"/><use stroke="hsl(348 80% 42%)" href="#ring" transform="rotate(127.89)"/><use stroke="hsl(350 80% 42%)" href="#ring" transform="rotate(132.63)"/><use stroke="hsl(351 80% 42%)" href="#ring" transform="rotate(137.37)"/><use stroke="hsl(351 80% 42%)" href="#ring" transform="rotate(142.11)"/><use stroke="hsl(351 80% 42%)" href="#ring" transform="rotate(146.84)"/><use stroke="hsl(350 80% 42%)" href="#ring" transform="rotate(151.58)"/><use stroke="hsl(348 80% 42%)" href="#ring" transform="rotate(156.32)"/><use stroke="hsl(346 80% 42%)" href="#ring" transform="rotate(161.05)"/><use stroke="hsl(344 80% 42%)" href="#ring" transform="rotate(165.79)"/><use stroke="hsl(340 80% 42%)" href="#ring" transform="rotate(170.53)"/><use stroke="hsl(337 80% 42%)" href="#ring" transform="rotate(175.26)"/><use stroke="hsl(332 80% 42%)" href="#ring" transform="rotate(180.00)"/><use stroke="hsl(328 80% 42%)" href="#ring" transform="rotate(184.74)"/><use stroke="hsl(323 80% 42%)" href="#ring" transform="rotate(189.47)"/><use stroke="hsl(317 80% 42%)" href="#ring" transform="rotate(194.21)"/><use stroke="hsl(311 80% 42%)" href="#ring" transform="rotate(198.95)"/><use stroke="hsl(305 80% 42%)" href="#ring" transform="rotate(203.68)"/><use stroke="hsl(298 80% 42%)" href="#ring" transform="rotate(208.42)"/><use stroke="hsl(292 80% 42%)" href="#ring" transform="rotate(213.16)"/><use stroke="hsl(285 80% 42%)" href="#ring" transform="rotate(217.89)"/><use stroke="hsl(277 80% 42%)" href="#ring" transform="rotate(222.63)"/><use stroke="hsl(270 80% 42%)" href="#ring" transform="rotate(227.37)"/><use stroke="hsl(263 80% 42%)" href="#ring" transform="rotate(232.11)"/><use stroke="hsl(256 80% 42%)" href="#ring" transform="rotate(236.84)"/><use stroke="hsl(249 80% 42%)" href="#ring" transform="rotate(241.58)"/><use stroke="hsl(241 80% 42%)" href="#ring" transform="rotate(246.32)"/><use stroke="hsl(234 80% 42%)" href="#ring" transform="rotate(251.05)"/><use stroke="hsl(228 80% 42%)" href="#ring" transform="rotate(255.79)"/><use stroke="hsl(221 80% 42%)" href="#ring" transform="rotate(260.53)"/><use stroke="hsl(215 80% 42%)" href="#ring" transform="rotate(265.26)"/><use stroke="hsl(209 80% 42%)" href="#ring" transform="rotate(270.00)"/><use stroke="hsl(203 80% 42%)" href="#ring" transform="rotate(274.74)"/><use stroke="hsl(198 80% 42%)" href="#ring" transform="rotate(279.47)"/><use stroke="hsl(194 80% 42%)" href="#ring" transform="rotate(284.21)"/><use stroke="hsl(189 80% 42%)" href="#ring" transform="rotate(288.95)"/><use stroke="hsl(186 80% 42%)" href="#ring" transform="rotate(293.68)"/><use stroke="hsl(182 80% 42%)" href="#ring" transform="rotate(298.42)"/><use stroke="hsl(180 80% 42%)" href="#ring" transform="rotate(303.16)"/><use stroke="hsl(178 80% 42%)" href="#ring" transform="rotate(307.89)"/><use stroke="hsl(176 80% 42%)" href="#ring" transform="rotate(312.63)"/><use stroke="hsl(175 80% 42%)" href="#ring" transform="rotate(317.37)"/><use stroke="hsl(175 80% 42%)" href="#ring" transform="rotate(322.11)"/><use stroke="hsl(175 80% 42%)" href="#ring" transform="rotate(326.84)"/><use stroke="hsl(176 80% 42%)" href="#ring" transform="rotate(331.58)"/><use stroke="hsl(178 80% 42%)" href="#ring" transform="rotate(336.32)"/><use stroke="hsl(180 80% 42%)" href="#ring" transform="rotate(341.05)"/><use stroke="hsl(182 80% 42%)" href="#ring" transform="rotate(345.79)"/><use stroke="hsl(186 80% 42%)" href="#ring" transform="rotate(350.53)"/><use stroke="hsl(189 80% 42%)" href="#ring" transform="rotate(355.26)"/></g>
 <defs>
-  <linearGradient id="halo" x2="0.8" y2="1"><stop stop-color="#fff9e9"/><stop offset="1" stop-color="#d5c6ff"/></linearGradient>
+  <linearGradient id="sky" x2="0.8" y2="1"><stop stop-color="#bda9ff"/><stop offset="1" stop-color="#ffb9d3"/></linearGradient>
   <linearGradient id="sweater" x2=".2" y2="1"><stop stop-color="#9669ff"/><stop offset="1" stop-color="#5225c1"/></linearGradient>
   <linearGradient id="case" x2=".9" y2="1"><stop stop-color="#444275"/><stop offset="1" stop-color="#222041"/></linearGradient>
-  <clipPath id="portrait"><circle r="134"/></clipPath>
 </defs>
-<circle r="138" fill="white"/>
-<g clip-path="url(#portrait)">
-  <circle r="134" fill="url(#halo)"/>
+<path fill="url(#sky)" d="M-191 99C-232 36 -210 -39 -149 -76C-90 -112 -118 -199 -18 -185C48 -177 44 -129 120 -118C230 -101 250 -46 202 29C163 92 227 166 96 170L-120 169Q-160 160 -191 99Z"/>
+<g transform="translate(-172 -123) rotate(-11) scale(.93)">
+  <g class="widget">
+    <rect x="-69" y="-50" width="138" height="100" rx="14" fill="#262048" stroke="white" stroke-width="5"/>
+    <circle cx="-51" cy="-32" r="4" fill="#ff818f"/><circle cx="-38" cy="-32" r="4" fill="#ffd573"/><circle cx="-25" cy="-32" r="4" fill="#70f2bc"/>
+    <path d="M-48 -8L-34 4L-48 16M-22 15H-3" fill="none" stroke="#79fbcc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="caret" d="M6 -3V18" stroke="white" stroke-width="5"/>
+  </g>
+</g>
+<g transform="translate(146 -151) rotate(10)">
+  <g class="widget" style="animation-delay:-1.6s">
+    <rect x="-64" y="-49" width="128" height="98" rx="16" fill="white"/>
+    <rect x="-49" y="-34" width="98" height="19" rx="6" fill="#8058ef"/>
+    <rect x="-49" y="-5" width="42" height="39" rx="7" fill="#ffb27f"/>
+    <path d="M6 0H43M6 13H30M6 26H39" stroke="#b8a2fd" stroke-linecap="round" stroke-width="7"/>
+    <path fill="#2d2054" stroke="white" stroke-width="3.5" stroke-linejoin="round" d="M26 12L34 62L45 50L56 68L69 60L56 42L74 38Z"/>
+  </g>
+</g>
+<g transform="translate(197 -18) rotate(-9) scale(.84)">
+  <g class="widget" style="animation-delay:-2.8s">
+    <rect x="-45" y="-34" width="90" height="68" rx="18" fill="#7951eb" stroke="white" stroke-width="5"/>
+    <path d="M-15 -11L-27 0L-15 11M15 -11L27 0L15 11M6 -17L-6 17" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</g>
+<g transform="scale(1.22)">
   <g class="developer" stroke="#231b42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
     <path fill="url(#sweater)" d="M-110 143Q-108 69 -75 55Q-94 20 -39 20H22Q72 15 56 53Q90 67 92 145Z"/>
     <path d="M-72 50L-24 77M47 48L7 77" fill="none"/>
@@ -243,8 +267,31 @@ header{position:relative}
     <path d="M-24 94L-33 101L-24 108M-5 94L4 101L-5 108M-11 90L-18 112" fill="none" stroke="#97ffe8"/>
   </g>
 </g>
-<g transform="translate(-108 -61)"><path class="twinkle" fill="#ff8e39" stroke="white" stroke-width="2" d="M0 -22Q3 -3 22 0 Q3 3 0 22 Q-3 3 -22 0 Q-3 -3 0 -22"/></g>
-<g transform="translate(93 -80)"><path class="twinkle" fill="#7845e8" stroke="white" stroke-width="2" d="M0 -15Q2 -2 15 0Q2 2 0 15Q-2 2 -15 0Q-2 -2 0 -15"/></g></svg>
+<g stroke="#231b42" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="-221" y="170" width="442" height="17" rx="8" fill="#ffb680"/>
+  <path d="M-117 161H81Q79 172 71 172H-107Q-115 171 -117 161Z" fill="#79769c"/>
+  <g transform="translate(-169 170)">
+    <g class="leaves" stroke="#17484a" stroke-width="3.5">
+      <path d="M0 -30Q-3 -97 -51 -91Q-50 -48 0 -30Z" fill="#40c698"/>
+      <path d="M-2 -31Q-28 -93 7 -124Q39 -88 -2 -31Z" fill="#76e5ca"/>
+      <path d="M0 -32Q-3 -84 44 -84Q38 -42 0 -32Z" fill="#2aaa88"/>
+      <path fill="none" d="M-36 -77L-3 -37L6 -95M-2 -33L26 -65"/>
+    </g>
+    <path d="M-30 -41H30L23 -7Q21 0 15 0H-15Q-21 0 -23 -7Z" fill="#ff9066"/>
+    <rect x="-34" y="-49" width="68" height="13" rx="5" fill="#ffbd78"/>
+  </g>
+  <g transform="translate(149 170)">
+    <path d="M21 -45C60 -56 64 -6 18 -14" fill="none" stroke-width="14"/>
+    <path d="M21 -45C60 -56 64 -6 18 -14" fill="none" stroke="#ffd370" stroke-width="6"/>
+    <path d="M-33 -53H29V-18Q29 0 10 0H-15Q-33 0 -33 -18Z" fill="#ffcd5f"/>
+    <path d="M-14 -30Q-3 -15 10 -30" fill="none" stroke-width="3"/>
+    <g class="steam" fill="none" stroke="white" stroke-width="5">
+      <path d="M-13 -63C-28 -76 -1 -81 -14 -96M5 -65C-6 -74 17 -79 6 -90"/>
+    </g>
+  </g>
+</g>
+<g transform="translate(-52 -177)"><path class="twinkle" fill="#ff8e39" stroke="white" stroke-width="2" d="M0 -22Q3 -3 22 0 Q3 3 0 22 Q-3 3 -22 0 Q-3 -3 0 -22"/></g>
+<g transform="translate(88 -75)"><path class="twinkle" fill="#7845e8" stroke="white" stroke-width="2" d="M0 -15Q2 -2 15 0Q2 2 0 15Q-2 2 -15 0Q-2 -2 0 -15"/></g></svg>
 <label class="motion">
   <input type="checkbox" aria-label="Pause looping animations">
   <span aria-hidden="true"></span>
@@ -325,12 +372,12 @@ header{position:relative}
 </main><footer>© Siddharth Dabhade<a href="#home">Back to top ↑</a></footer><script>
 (() => {
   const hero = document.querySelector('header');
-  const ring = hero.querySelector('svg');
+  const scene = hero.querySelector('svg');
   const pause = hero.querySelector('.motion input');
   const enabled = matchMedia('(prefers-reduced-motion:no-preference) and (any-pointer:fine)');
   function reset() {
     for (const key of ['--eye-x','--eye-y','--follow-x','--follow-y','--tilt-axis','--tilt']) {
-      ring.style.removeProperty(key);
+      scene.style.removeProperty(key);
     }
   }
   hero.addEventListener('pointermove', event => {
@@ -338,17 +385,17 @@ header{position:relative}
     const box = hero.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width * 2 - 1;
     const y = (event.clientY - box.top) / box.height * 2 - 1;
-    const face = ring.getBoundingClientRect();
+    const face = scene.getBoundingClientRect();
     const dx = event.clientX - (face.left + face.width * .485);
     const dy = event.clientY - (face.top + face.height * .485);
     const distance = Math.max(60, Math.hypot(dx, dy));
-    ring.style.setProperty('--eye-x', dx / distance * 4 + 'px');
-    ring.style.setProperty('--eye-y', dy / distance * 3 + 'px');
-    const range = Math.min(42, box.width * .04);
-    ring.style.setProperty('--follow-x', x * range + 'px');
-    ring.style.setProperty('--follow-y', y * range * .8 + 'px');
-    ring.style.setProperty('--tilt-axis', (-y || .0001) + ' ' + x + ' 0');
-    ring.style.setProperty('--tilt', Math.min(16, Math.hypot(x,y) * 14) + 'deg');
+    scene.style.setProperty('--eye-x', dx / distance * 4 + 'px');
+    scene.style.setProperty('--eye-y', dy / distance * 3 + 'px');
+    const range = Math.min(23, box.width * .025);
+    scene.style.setProperty('--follow-x', x * range + 'px');
+    scene.style.setProperty('--follow-y', y * range * .8 + 'px');
+    scene.style.setProperty('--tilt-axis', (-y || .0001) + ' ' + x + ' 0');
+    scene.style.setProperty('--tilt', Math.min(9, Math.hypot(x,y) * 8) + 'deg');
   });
   hero.addEventListener('pointerleave', reset);
   hero.addEventListener('pointercancel', reset);
