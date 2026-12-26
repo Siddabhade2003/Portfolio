@@ -39,7 +39,8 @@ article a span{display:grid;place-items:center;flex:0 0 40px;height:40px;backgro
 #about em{color:#00746a}
 #contact{background:linear-gradient(110deg,#231851,#472394 65%,#782468);color:white;--accent:#ffcf88;padding-inline:5%;border-radius:24px;margin-bottom:36px}
 #contact .links a:hover{color:#9ff8e4}
-summary::marker{color:var(--accent)}
+summary::marker,.achievements li::marker{color:var(--accent)}
+.achievements li+li{margin-top:.5em}
 @supports (background-clip:text){
   @media screen and (forced-colors:none){
     h1 em{background:linear-gradient(100deg,#492bca,#8421ba 55%,#c21c64);background-clip:text;color:transparent;padding-right:.1em}
@@ -195,7 +196,7 @@ header{position:relative}
 <header><div><small>Full-stack developer</small>
 <h1>Siddharth<br><em>Dabhade</em></h1>
 <p>I build web applications with Java, Spring Boot and React, from browser-based coding tools to real-time chat.</p>
-<div class="links"><a class="btn" href="#projects">View my work ↓</a><a href="assets/Siddharth_Dabhade_Resume.pdf">Résumé (PDF) ↗</a></div></div>
+<div class="links"><a class="btn" href="#projects">View my work ↓</a><a href="assets/Siddharth_Dabhade_Resume.pdf">Resume (PDF)</a></div></div>
 <svg viewBox="-265 -265 530 530" aria-hidden="true">
 <defs>
   <linearGradient id="sky" x2="0.8" y2="1"><stop stop-color="#bda9ff"/><stop offset="1" stop-color="#ffb9d3"/></linearGradient>
@@ -365,7 +366,15 @@ header{position:relative}
 <details id="certifications"><summary>Certifications and training</summary><ul>
 <li>Oracle Certified AI Foundations Associate</li><li>Oracle Cloud Infrastructure DevOps Professional (2025)</li>
 <li>Java Spring Framework 6 with Spring Boot 3 · Udemy</li><li>Spring Framework for Java Development · Coursera</li><li>Generative AI Foundations · upGrad Microsoft</li><li>Software Engineering Virtual Experience · JPMorgan Chase &amp; Co. via Forage</li></ul></details>
-<details><summary>Research and community</summary><p>I published “The Role of AI in Smart Home Devices” and hosted an international research conference. I was selected as a Google Student Ambassador and served as a campus ambassador for Tech Mindsparc Innovation and an event operations assistant at VistarTechFest.</p></details></div></section>
+<details><summary>Research and community</summary>
+<ul class="achievements">
+  <li>Published the paper <cite>The Role of AI in Smart Home Devices</cite>.</li>
+  <li>Hosted an international research conference.</li>
+  <li>Selected as a Google Student Ambassador.</li>
+  <li>Served as a campus ambassador for Tech Mindsparc Innovation.</li>
+  <li>Assisted with event operations at VistarTechFest.</li>
+</ul>
+</details></div></section>
 <section id="contact"><h2>Get in <em>touch</em></h2>
 <a class="email" href="mailto:siddharthdabhade415@gmail.com">siddharthdabhade415@gmail.com ↗</a>
 <div class="links"><a href="https://github.com/Siddabhade2003">GitHub ↗</a><a href="https://linkedin.com/in/siddharthdabhade1203">LinkedIn ↗</a></div></section>
