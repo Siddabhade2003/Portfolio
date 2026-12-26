@@ -128,6 +128,37 @@ article p{margin:14px 0 22px}
   header .links{gap:12px}
   .btn{padding:12px}
 }
+
+/* Keep the rotating artwork centred on the SVG viewBox. */
+header{position:relative}
+.motion{display:none}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes sparkle{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(.74) rotate(45deg)}
+}
+@keyframes colourShift{to{background-position:100% 50%}}
+@supports selector(header:has(input:checked)){
+  @media (prefers-reduced-motion:no-preference){
+    header svg>g{transform-box:view-box;transform-origin:50% 50%;animation:orbit 36s linear infinite}
+    header svg>path{animation:sparkle 4.8s 0s ease-in-out infinite}
+    @supports (background-clip:text){
+      @media screen and (forced-colors:none){
+        h1 em{
+          background-image:linear-gradient(105deg,#492bca,#a81990 32%,#c21c64 49%,#6134cf 72%,#006c86);
+          background-size:215% 100%;
+          animation:colourShift 6s ease-in-out alternate infinite;
+        }
+      }
+    }
+    .motion{display:grid;place-items:center;position:absolute;right:0;bottom:16px;width:44px;height:44px;color:var(--accent);background:#ffffffba;border:1px solid var(--rule);border-radius:50%}
+    .motion input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+    .motion:focus-within,.motion:hover{outline:2px solid currentColor;outline-offset:2px}
+    .motion span{width:11px;height:14px;border-inline:4px solid currentColor;pointer-events:none}
+    .motion input:checked+span{width:0;height:0;border:7px solid transparent;border-right:0;border-left:12px solid currentColor;margin-left:3px}
+    header:has(.motion input:checked) :is(svg>g,svg>path,h1 em){animation-play-state:paused}
+  }
+}
 </style></head>
 <body>
 <nav id="home"><a class="logo" href="#home" aria-label="Siddharth Dabhade">SD<span>.</span></a>
@@ -141,6 +172,10 @@ article p{margin:14px 0 22px}
 <defs><ellipse id="ring" cx="116" rx="73" ry="150" transform="rotate(32 116 0)"/></defs>
 <g fill="none" stroke="currentColor" stroke-width="1.15"><use stroke="hsl(194 80% 42%)" href="#ring" transform="rotate(0.00)"/><use stroke="hsl(198 80% 42%)" href="#ring" transform="rotate(4.74)"/><use stroke="hsl(203 80% 42%)" href="#ring" transform="rotate(9.47)"/><use stroke="hsl(209 80% 42%)" href="#ring" transform="rotate(14.21)"/><use stroke="hsl(215 80% 42%)" href="#ring" transform="rotate(18.95)"/><use stroke="hsl(221 80% 42%)" href="#ring" transform="rotate(23.68)"/><use stroke="hsl(228 80% 42%)" href="#ring" transform="rotate(28.42)"/><use stroke="hsl(234 80% 42%)" href="#ring" transform="rotate(33.16)"/><use stroke="hsl(241 80% 42%)" href="#ring" transform="rotate(37.89)"/><use stroke="hsl(249 80% 42%)" href="#ring" transform="rotate(42.63)"/><use stroke="hsl(256 80% 42%)" href="#ring" transform="rotate(47.37)"/><use stroke="hsl(263 80% 42%)" href="#ring" transform="rotate(52.11)"/><use stroke="hsl(270 80% 42%)" href="#ring" transform="rotate(56.84)"/><use stroke="hsl(277 80% 42%)" href="#ring" transform="rotate(61.58)"/><use stroke="hsl(285 80% 42%)" href="#ring" transform="rotate(66.32)"/><use stroke="hsl(292 80% 42%)" href="#ring" transform="rotate(71.05)"/><use stroke="hsl(298 80% 42%)" href="#ring" transform="rotate(75.79)"/><use stroke="hsl(305 80% 42%)" href="#ring" transform="rotate(80.53)"/><use stroke="hsl(311 80% 42%)" href="#ring" transform="rotate(85.26)"/><use stroke="hsl(317 80% 42%)" href="#ring" transform="rotate(90.00)"/><use stroke="hsl(323 80% 42%)" href="#ring" transform="rotate(94.74)"/><use stroke="hsl(328 80% 42%)" href="#ring" transform="rotate(99.47)"/><use stroke="hsl(332 80% 42%)" href="#ring" transform="rotate(104.21)"/><use stroke="hsl(337 80% 42%)" href="#ring" transform="rotate(108.95)"/><use stroke="hsl(340 80% 42%)" href="#ring" transform="rotate(113.68)"/><use stroke="hsl(344 80% 42%)" href="#ring" transform="rotate(118.42)"/><use stroke="hsl(346 80% 42%)" href="#ring" transform="rotate(123.16)"/><use stroke="hsl(348 80% 42%)" href="#ring" transform="rotate(127.89)"/><use stroke="hsl(350 80% 42%)" href="#ring" transform="rotate(132.63)"/><use stroke="hsl(351 80% 42%)" href="#ring" transform="rotate(137.37)"/><use stroke="hsl(351 80% 42%)" href="#ring" transform="rotate(142.11)"/><use stroke="hsl(351 80% 42%)" href="#ring" transform="rotate(146.84)"/><use stroke="hsl(350 80% 42%)" href="#ring" transform="rotate(151.58)"/><use stroke="hsl(348 80% 42%)" href="#ring" transform="rotate(156.32)"/><use stroke="hsl(346 80% 42%)" href="#ring" transform="rotate(161.05)"/><use stroke="hsl(344 80% 42%)" href="#ring" transform="rotate(165.79)"/><use stroke="hsl(340 80% 42%)" href="#ring" transform="rotate(170.53)"/><use stroke="hsl(337 80% 42%)" href="#ring" transform="rotate(175.26)"/><use stroke="hsl(332 80% 42%)" href="#ring" transform="rotate(180.00)"/><use stroke="hsl(328 80% 42%)" href="#ring" transform="rotate(184.74)"/><use stroke="hsl(323 80% 42%)" href="#ring" transform="rotate(189.47)"/><use stroke="hsl(317 80% 42%)" href="#ring" transform="rotate(194.21)"/><use stroke="hsl(311 80% 42%)" href="#ring" transform="rotate(198.95)"/><use stroke="hsl(305 80% 42%)" href="#ring" transform="rotate(203.68)"/><use stroke="hsl(298 80% 42%)" href="#ring" transform="rotate(208.42)"/><use stroke="hsl(292 80% 42%)" href="#ring" transform="rotate(213.16)"/><use stroke="hsl(285 80% 42%)" href="#ring" transform="rotate(217.89)"/><use stroke="hsl(277 80% 42%)" href="#ring" transform="rotate(222.63)"/><use stroke="hsl(270 80% 42%)" href="#ring" transform="rotate(227.37)"/><use stroke="hsl(263 80% 42%)" href="#ring" transform="rotate(232.11)"/><use stroke="hsl(256 80% 42%)" href="#ring" transform="rotate(236.84)"/><use stroke="hsl(249 80% 42%)" href="#ring" transform="rotate(241.58)"/><use stroke="hsl(241 80% 42%)" href="#ring" transform="rotate(246.32)"/><use stroke="hsl(234 80% 42%)" href="#ring" transform="rotate(251.05)"/><use stroke="hsl(228 80% 42%)" href="#ring" transform="rotate(255.79)"/><use stroke="hsl(221 80% 42%)" href="#ring" transform="rotate(260.53)"/><use stroke="hsl(215 80% 42%)" href="#ring" transform="rotate(265.26)"/><use stroke="hsl(209 80% 42%)" href="#ring" transform="rotate(270.00)"/><use stroke="hsl(203 80% 42%)" href="#ring" transform="rotate(274.74)"/><use stroke="hsl(198 80% 42%)" href="#ring" transform="rotate(279.47)"/><use stroke="hsl(194 80% 42%)" href="#ring" transform="rotate(284.21)"/><use stroke="hsl(189 80% 42%)" href="#ring" transform="rotate(288.95)"/><use stroke="hsl(186 80% 42%)" href="#ring" transform="rotate(293.68)"/><use stroke="hsl(182 80% 42%)" href="#ring" transform="rotate(298.42)"/><use stroke="hsl(180 80% 42%)" href="#ring" transform="rotate(303.16)"/><use stroke="hsl(178 80% 42%)" href="#ring" transform="rotate(307.89)"/><use stroke="hsl(176 80% 42%)" href="#ring" transform="rotate(312.63)"/><use stroke="hsl(175 80% 42%)" href="#ring" transform="rotate(317.37)"/><use stroke="hsl(175 80% 42%)" href="#ring" transform="rotate(322.11)"/><use stroke="hsl(175 80% 42%)" href="#ring" transform="rotate(326.84)"/><use stroke="hsl(176 80% 42%)" href="#ring" transform="rotate(331.58)"/><use stroke="hsl(178 80% 42%)" href="#ring" transform="rotate(336.32)"/><use stroke="hsl(180 80% 42%)" href="#ring" transform="rotate(341.05)"/><use stroke="hsl(182 80% 42%)" href="#ring" transform="rotate(345.79)"/><use stroke="hsl(186 80% 42%)" href="#ring" transform="rotate(350.53)"/><use stroke="hsl(189 80% 42%)" href="#ring" transform="rotate(355.26)"/></g>
 <path fill="#eb501f" d="M0 -32 Q3 -3 32 0 Q3 3 0 32 Q-3 3 -32 0 Q-3 -3 0 -32"/></svg>
+<label class="motion">
+  <input type="checkbox" aria-label="Pause hero animation">
+  <span aria-hidden="true"></span>
+</label>
 </header>
 <section id="projects"><h2>Selected <em>work</em></h2><div class="grid">
 <article>
