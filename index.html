@@ -8,15 +8,15 @@
 
 <style>
 *{box-sizing:border-box}
-:root{--ink:#142e40;--rust:#964326;--rule:#c8cbc4}
-body{overflow-wrap:anywhere;margin:0;background:#faf8f1;color:var(--ink);font:16px/1.65 Arial,sans-serif}
+:root{--ink:#1b1742;--accent:#5932bd;--rule:#dcd6ee}
+body{overflow-wrap:anywhere;margin:0;background:radial-gradient(ellipse 50% 550px at 85% 260px,#ffe1ef,transparent),radial-gradient(ellipse 65% 600px at 50% 120px,#eae4ff,transparent),#fcfbff;color:var(--ink);font:16px/1.65 Arial,sans-serif}
 main,nav,footer{width:min(1120px,89%);margin:auto}
 a{color:inherit;text-decoration:none}
-a:hover,summary:hover{color:var(--rust);text-decoration:underline;text-underline-offset:5px}
+a:hover,summary:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
 nav,footer,.links{display:flex;align-items:center;gap:clamp(16px,3vw,40px);font-size:14px}
 nav,footer{padding:22px 0;justify-content:space-between}
 .logo{font:bold 31px Georgia;letter-spacing:-2px}
-em,.logo span,small{color:var(--rust)}
+em,.logo span,small{color:var(--accent)}
 section,header,footer{border-top:1px solid var(--rule);padding-block:68px}
 header{display:grid;grid-template-columns:56% 44%;align-items:center}
 svg{width:100%;display:block;color:var(--ink)}
@@ -25,13 +25,26 @@ h1{font-size:clamp(74px,8.8vw,114px);line-height:.93;margin:22px 0 26px}
 h2{font-size:clamp(40px,5vw,68px)}
 h3{font-size:32px}
 small{font: bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:.12em}
-p,li{color:#46565d;max-width:58ch}
+p,li{color:#403e59;max-width:58ch}
 header p{font-size:19px;max-width:43ch;margin-bottom:30px}
-.btn{background:var(--ink);color:white;padding:13px 22px;border-radius:5px}
-.btn:hover{background:var(--rust);color:white}
+.btn{background:#5932bd;color:white;padding:13px 22px;border-radius:5px}
+.btn:hover{background:#382083;color:white}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
-article{padding:32px;background:#f0efe7;border-radius:8px;display:flex;flex-direction:column}
-article:nth-child(2),article:nth-child(3){background:#e7eeec}
+article{padding:32px;background:#e7dfff;border-radius:18px;display:flex;flex-direction:column}
+article:nth-child(2){background:#cbf4ed;--accent:#00675c}
+article:nth-child(3){background:#ffe5c4;--accent:#904011}
+article:nth-child(4){background:#ffdeed;--accent:#9d205c}
+article div,article a span{color:var(--accent)}
+article a span{display:grid;place-items:center;flex:0 0 40px;height:40px;background:white;border-radius:50%;font:22px Arial}
+#about em{color:#00746a}
+#contact{background:linear-gradient(110deg,#231851,#472394 65%,#782468);color:white;--accent:#ffcf88;padding-inline:5%;border-radius:24px;margin-bottom:36px}
+#contact .links a:hover{color:#9ff8e4}
+summary::marker{color:var(--accent)}
+@supports (background-clip:text){
+  @media screen and (forced-colors:none){
+    h1 em{background:linear-gradient(100deg,#492bca,#8421ba 55%,#c21c64);background-clip:text;color:transparent;padding-right:.1em}
+  }
+}
 article a{display:flex;justify-content:space-between;gap:15px}
 article p{flex:1}
 article div{font-size:14px;font-weight:bold}
@@ -39,7 +52,7 @@ article div{font-size:14px;font-weight:bold}
 ul{padding-left:20px}
 details{border-top:1px solid var(--rule);padding:15px 0}
 summary{cursor:pointer;font-weight:bold}
-#contact a.email{display:inline-block;font:normal clamp(16px,4vw,48px) Georgia;color:var(--rust);margin:24px 0}
+#contact a.email{display:inline-block;font:normal clamp(16px,4vw,48px) Georgia;color:var(--accent);margin:24px 0}
 footer{padding:24px 0}
 @media(max-width:760px){
 header,.split,.grid{grid-template-columns:1fr;gap:28px}
@@ -100,8 +113,8 @@ header p{font-size:17px}
 <div class="links"><a class="btn" href="#projects">View my work ↓</a><a href="assets/Siddharth_Dabhade_Resume.pdf">Résumé (PDF) ↗</a></div></div>
 <svg viewBox="-265 -265 530 530" aria-hidden="true">
 <defs><ellipse id="ring" cx="116" rx="73" ry="150" transform="rotate(32 116 0)"/></defs>
-<g fill="none" stroke="currentColor" stroke-width="1.15"><use href="#ring" transform="rotate(0.00)"/><use href="#ring" transform="rotate(4.74)"/><use href="#ring" transform="rotate(9.47)"/><use href="#ring" transform="rotate(14.21)"/><use href="#ring" transform="rotate(18.95)"/><use href="#ring" transform="rotate(23.68)"/><use href="#ring" transform="rotate(28.42)"/><use href="#ring" transform="rotate(33.16)"/><use href="#ring" transform="rotate(37.89)"/><use href="#ring" transform="rotate(42.63)"/><use href="#ring" transform="rotate(47.37)"/><use href="#ring" transform="rotate(52.11)"/><use href="#ring" transform="rotate(56.84)"/><use href="#ring" transform="rotate(61.58)"/><use href="#ring" transform="rotate(66.32)"/><use href="#ring" transform="rotate(71.05)"/><use href="#ring" transform="rotate(75.79)"/><use href="#ring" transform="rotate(80.53)"/><use href="#ring" transform="rotate(85.26)"/><use href="#ring" transform="rotate(90.00)"/><use href="#ring" transform="rotate(94.74)"/><use href="#ring" transform="rotate(99.47)"/><use href="#ring" transform="rotate(104.21)"/><use href="#ring" transform="rotate(108.95)"/><use href="#ring" transform="rotate(113.68)"/><use href="#ring" transform="rotate(118.42)"/><use href="#ring" transform="rotate(123.16)"/><use href="#ring" transform="rotate(127.89)"/><use href="#ring" transform="rotate(132.63)"/><use href="#ring" transform="rotate(137.37)"/><use href="#ring" transform="rotate(142.11)"/><use href="#ring" transform="rotate(146.84)"/><use href="#ring" transform="rotate(151.58)"/><use href="#ring" transform="rotate(156.32)"/><use href="#ring" transform="rotate(161.05)"/><use href="#ring" transform="rotate(165.79)"/><use href="#ring" transform="rotate(170.53)"/><use href="#ring" transform="rotate(175.26)"/><use href="#ring" transform="rotate(180.00)"/><use href="#ring" transform="rotate(184.74)"/><use href="#ring" transform="rotate(189.47)"/><use href="#ring" transform="rotate(194.21)"/><use href="#ring" transform="rotate(198.95)"/><use href="#ring" transform="rotate(203.68)"/><use href="#ring" transform="rotate(208.42)"/><use href="#ring" transform="rotate(213.16)"/><use href="#ring" transform="rotate(217.89)"/><use href="#ring" transform="rotate(222.63)"/><use href="#ring" transform="rotate(227.37)"/><use href="#ring" transform="rotate(232.11)"/><use href="#ring" transform="rotate(236.84)"/><use href="#ring" transform="rotate(241.58)"/><use href="#ring" transform="rotate(246.32)"/><use href="#ring" transform="rotate(251.05)"/><use href="#ring" transform="rotate(255.79)"/><use href="#ring" transform="rotate(260.53)"/><use href="#ring" transform="rotate(265.26)"/><use href="#ring" transform="rotate(270.00)"/><use href="#ring" transform="rotate(274.74)"/><use href="#ring" transform="rotate(279.47)"/><use href="#ring" transform="rotate(284.21)"/><use href="#ring" transform="rotate(288.95)"/><use href="#ring" transform="rotate(293.68)"/><use href="#ring" transform="rotate(298.42)"/><use href="#ring" transform="rotate(303.16)"/><use href="#ring" transform="rotate(307.89)"/><use href="#ring" transform="rotate(312.63)"/><use href="#ring" transform="rotate(317.37)"/><use href="#ring" transform="rotate(322.11)"/><use href="#ring" transform="rotate(326.84)"/><use href="#ring" transform="rotate(331.58)"/><use href="#ring" transform="rotate(336.32)"/><use href="#ring" transform="rotate(341.05)"/><use href="#ring" transform="rotate(345.79)"/><use href="#ring" transform="rotate(350.53)"/><use href="#ring" transform="rotate(355.26)"/></g>
-<path fill="#ae512e" d="M0 -32 Q3 -3 32 0 Q3 3 0 32 Q-3 3 -32 0 Q-3 -3 0 -32"/></svg>
+<g fill="none" stroke="currentColor" stroke-width="1.15"><use stroke="hsl(194 80% 42%)" href="#ring" transform="rotate(0.00)"/><use stroke="hsl(198 80% 42%)" href="#ring" transform="rotate(4.74)"/><use stroke="hsl(203 80% 42%)" href="#ring" transform="rotate(9.47)"/><use stroke="hsl(209 80% 42%)" href="#ring" transform="rotate(14.21)"/><use stroke="hsl(215 80% 42%)" href="#ring" transform="rotate(18.95)"/><use stroke="hsl(221 80% 42%)" href="#ring" transform="rotate(23.68)"/><use stroke="hsl(228 80% 42%)" href="#ring" transform="rotate(28.42)"/><use stroke="hsl(234 80% 42%)" href="#ring" transform="rotate(33.16)"/><use stroke="hsl(241 80% 42%)" href="#ring" transform="rotate(37.89)"/><use stroke="hsl(249 80% 42%)" href="#ring" transform="rotate(42.63)"/><use stroke="hsl(256 80% 42%)" href="#ring" transform="rotate(47.37)"/><use stroke="hsl(263 80% 42%)" href="#ring" transform="rotate(52.11)"/><use stroke="hsl(270 80% 42%)" href="#ring" transform="rotate(56.84)"/><use stroke="hsl(277 80% 42%)" href="#ring" transform="rotate(61.58)"/><use stroke="hsl(285 80% 42%)" href="#ring" transform="rotate(66.32)"/><use stroke="hsl(292 80% 42%)" href="#ring" transform="rotate(71.05)"/><use stroke="hsl(298 80% 42%)" href="#ring" transform="rotate(75.79)"/><use stroke="hsl(305 80% 42%)" href="#ring" transform="rotate(80.53)"/><use stroke="hsl(311 80% 42%)" href="#ring" transform="rotate(85.26)"/><use stroke="hsl(317 80% 42%)" href="#ring" transform="rotate(90.00)"/><use stroke="hsl(323 80% 42%)" href="#ring" transform="rotate(94.74)"/><use stroke="hsl(328 80% 42%)" href="#ring" transform="rotate(99.47)"/><use stroke="hsl(332 80% 42%)" href="#ring" transform="rotate(104.21)"/><use stroke="hsl(337 80% 42%)" href="#ring" transform="rotate(108.95)"/><use stroke="hsl(340 80% 42%)" href="#ring" transform="rotate(113.68)"/><use stroke="hsl(344 80% 42%)" href="#ring" transform="rotate(118.42)"/><use stroke="hsl(346 80% 42%)" href="#ring" transform="rotate(123.16)"/><use stroke="hsl(348 80% 42%)" href="#ring" transform="rotate(127.89)"/><use stroke="hsl(350 80% 42%)" href="#ring" transform="rotate(132.63)"/><use stroke="hsl(351 80% 42%)" href="#ring" transform="rotate(137.37)"/><use stroke="hsl(351 80% 42%)" href="#ring" transform="rotate(142.11)"/><use stroke="hsl(351 80% 42%)" href="#ring" transform="rotate(146.84)"/><use stroke="hsl(350 80% 42%)" href="#ring" transform="rotate(151.58)"/><use stroke="hsl(348 80% 42%)" href="#ring" transform="rotate(156.32)"/><use stroke="hsl(346 80% 42%)" href="#ring" transform="rotate(161.05)"/><use stroke="hsl(344 80% 42%)" href="#ring" transform="rotate(165.79)"/><use stroke="hsl(340 80% 42%)" href="#ring" transform="rotate(170.53)"/><use stroke="hsl(337 80% 42%)" href="#ring" transform="rotate(175.26)"/><use stroke="hsl(332 80% 42%)" href="#ring" transform="rotate(180.00)"/><use stroke="hsl(328 80% 42%)" href="#ring" transform="rotate(184.74)"/><use stroke="hsl(323 80% 42%)" href="#ring" transform="rotate(189.47)"/><use stroke="hsl(317 80% 42%)" href="#ring" transform="rotate(194.21)"/><use stroke="hsl(311 80% 42%)" href="#ring" transform="rotate(198.95)"/><use stroke="hsl(305 80% 42%)" href="#ring" transform="rotate(203.68)"/><use stroke="hsl(298 80% 42%)" href="#ring" transform="rotate(208.42)"/><use stroke="hsl(292 80% 42%)" href="#ring" transform="rotate(213.16)"/><use stroke="hsl(285 80% 42%)" href="#ring" transform="rotate(217.89)"/><use stroke="hsl(277 80% 42%)" href="#ring" transform="rotate(222.63)"/><use stroke="hsl(270 80% 42%)" href="#ring" transform="rotate(227.37)"/><use stroke="hsl(263 80% 42%)" href="#ring" transform="rotate(232.11)"/><use stroke="hsl(256 80% 42%)" href="#ring" transform="rotate(236.84)"/><use stroke="hsl(249 80% 42%)" href="#ring" transform="rotate(241.58)"/><use stroke="hsl(241 80% 42%)" href="#ring" transform="rotate(246.32)"/><use stroke="hsl(234 80% 42%)" href="#ring" transform="rotate(251.05)"/><use stroke="hsl(228 80% 42%)" href="#ring" transform="rotate(255.79)"/><use stroke="hsl(221 80% 42%)" href="#ring" transform="rotate(260.53)"/><use stroke="hsl(215 80% 42%)" href="#ring" transform="rotate(265.26)"/><use stroke="hsl(209 80% 42%)" href="#ring" transform="rotate(270.00)"/><use stroke="hsl(203 80% 42%)" href="#ring" transform="rotate(274.74)"/><use stroke="hsl(198 80% 42%)" href="#ring" transform="rotate(279.47)"/><use stroke="hsl(194 80% 42%)" href="#ring" transform="rotate(284.21)"/><use stroke="hsl(189 80% 42%)" href="#ring" transform="rotate(288.95)"/><use stroke="hsl(186 80% 42%)" href="#ring" transform="rotate(293.68)"/><use stroke="hsl(182 80% 42%)" href="#ring" transform="rotate(298.42)"/><use stroke="hsl(180 80% 42%)" href="#ring" transform="rotate(303.16)"/><use stroke="hsl(178 80% 42%)" href="#ring" transform="rotate(307.89)"/><use stroke="hsl(176 80% 42%)" href="#ring" transform="rotate(312.63)"/><use stroke="hsl(175 80% 42%)" href="#ring" transform="rotate(317.37)"/><use stroke="hsl(175 80% 42%)" href="#ring" transform="rotate(322.11)"/><use stroke="hsl(175 80% 42%)" href="#ring" transform="rotate(326.84)"/><use stroke="hsl(176 80% 42%)" href="#ring" transform="rotate(331.58)"/><use stroke="hsl(178 80% 42%)" href="#ring" transform="rotate(336.32)"/><use stroke="hsl(180 80% 42%)" href="#ring" transform="rotate(341.05)"/><use stroke="hsl(182 80% 42%)" href="#ring" transform="rotate(345.79)"/><use stroke="hsl(186 80% 42%)" href="#ring" transform="rotate(350.53)"/><use stroke="hsl(189 80% 42%)" href="#ring" transform="rotate(355.26)"/></g>
+<path fill="#eb501f" d="M0 -32 Q3 -3 32 0 Q3 3 0 32 Q-3 3 -32 0 Q-3 -3 0 -32"/></svg>
 </header>
 <section id="projects"><h2>Selected <em>work</em></h2><div class="grid">
 <article><small>01 &nbsp; / &nbsp; GitHub</small><br><h3><a href="https://github.com/Siddabhade2003/LMS">Learning platform<span>↗</span></a></h3><p>Students can run C, C++, Java and Python in the browser while working through courses. I built the REST APIs for course and user management.</p><div>Java · Spring Boot · React · MySQL</div></article>
