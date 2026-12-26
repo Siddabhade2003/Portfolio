@@ -45,7 +45,6 @@ footer{padding:24px 0}
 header,.split,.grid{grid-template-columns:1fr;gap:28px}
 section,header{padding-block:44px}
 svg{width:78%;max-width:320px;margin:auto}
-nav .links a:nth-child(2){display:none}
 h1{font-size:17vw}
 article{padding:22px}
 h3{font-size:28px}
@@ -53,10 +52,47 @@ header p{font-size:17px}
 .links{flex-wrap:wrap}
 .btn{padding:12px 16px}
 }
+/* Respect the visitor's reduced-motion preference. */
+@keyframes enter{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes unfold{
+  from{opacity:0;transform:scale(.82) rotate(-24deg)}
+  to{opacity:1;transform:scale(1) rotate(0)}
+}
+@keyframes star{
+  from{transform:rotate(-90deg) scale(.25)}
+  to{transform:rotate(0) scale(1)}
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  header>div>*{animation:enter .6s ease-out backwards}
+  header small{display:block}
+  header h1{animation-delay:.09s}
+  header p{animation-delay:.18s}
+  header .links{animation-delay:.27s}
+  header svg{animation:unfold 1.4s cubic-bezier(.22,1,.36,1) backwards}
+  header svg path{transform-origin:center;animation:star 1s .35s ease-out backwards}
+  details[open]>:not(summary){animation:enter .3s ease-out}
+  article,.btn,article a span{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease}
+  article:focus-within{box-shadow:0 8px 24px #142e4014}
+  @media (hover:hover){
+    article:hover,.btn:hover{transform:translateY(-4px);box-shadow:0 12px 28px #142e4017}
+    article:hover a span{transform:translate(3px,-3px)}
+  }
+  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
+    #projects h2,article>h3,.split>h2,#contact h2{
+      animation:enter linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 100%;
+    }
+  }
+}
 </style></head>
 <body>
 <nav id="home"><a class="logo" href="#home" aria-label="Siddharth Dabhade">SD<span>.</span></a>
-<div class="links"><a href="#projects">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact ↗</a></div></nav>
+<div class="links"><a href="#projects">Work</a><a href="#about">About</a><a href="#contact">Contact ↗</a></div></nav>
 <main>
 <header><div><small>Full-stack developer</small>
 <h1>Siddharth<br><em>Dabhade</em></h1>
