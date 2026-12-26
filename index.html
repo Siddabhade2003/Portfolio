@@ -6,510 +6,92 @@
 <title>Siddharth Dabhade | Full-Stack Developer Portfolio</title>
 <meta name="description" content="Siddharth Dabhade - Full-Stack Developer skilled in Java, Spring Boot, ReactJS, Node.js and MySQL. View projects, skills, experience and certifications.">
 
-<!-- Favicon -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💻</text></svg>">
-
-<!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        fontFamily: {
-          poppins: ['Poppins', 'sans-serif'],
-          inter: ['Inter', 'sans-serif'],
-        },
-        colors: {
-          primary: '#6366f1',
-          secondary: '#22d3ee',
-          dark: '#0b0f19',
-          darker: '#070a12',
-          card: '#111827',
-        },
-        boxShadow: {
-          glow: '0 0 40px rgba(99,102,241,0.35)',
-        }
-      }
-    }
-  }
-</script>
-
-<!-- AOS Animate on Scroll -->
-<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body class="bg-dark text-slate-200 font-inter antialiased">
-
-<!-- ===== Animated Background Blobs ===== -->
-<div class="bg-blobs" aria-hidden="true">
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
-  <div class="blob blob-3"></div>
-</div>
-
-<!-- ===== Navbar ===== -->
-<header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
-  <nav class="max-w-6xl mx-auto flex items-center justify-between px-5 sm:px-8 py-4">
-    <a href="#home" class="font-poppins font-bold text-xl text-white tracking-wide">
-      Siddharth<span class="text-primary">.</span>Dev
-    </a>
-
-    <button id="navToggle" class="md:hidden text-2xl text-white" aria-label="Toggle navigation menu">
-      <i class="fa-solid fa-bars"></i>
-    </button>
-
-    <ul id="navLinks" class="nav-links hidden md:flex items-center gap-8 font-medium text-sm">
-      <li><a href="#home" class="nav-link">Home</a></li>
-      <li><a href="#about" class="nav-link">About</a></li>
-      <li><a href="#skills" class="nav-link">Skills</a></li>
-      <li><a href="#experience" class="nav-link">Experience</a></li>
-      <li><a href="#projects" class="nav-link">Projects</a></li>
-      <li><a href="#certifications" class="nav-link">Certs</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
-      <li>
-        <a href="assets/Siddharth_Dabhade_Resume.pdf" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-2 bg-primary hover:bg-indigo-500 text-white px-4 py-2 rounded-full transition shadow-glow">
-          <i class="fa-solid fa-download"></i> Resume
-        </a>
-      </li>
-    </ul>
-  </nav>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e40;--rust:#964326;--rule:#c8cbc4}
+body{overflow-wrap:anywhere;margin:0;background:#faf8f1;color:var(--ink);font:16px/1.65 Arial,sans-serif}
+main,nav,footer{width:min(1120px,89%);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--rust);text-decoration:underline;text-underline-offset:5px}
+nav,footer,.links{display:flex;align-items:center;gap:clamp(16px,3vw,40px);font-size:14px}
+nav,footer{padding:22px 0;justify-content:space-between}
+.logo{font:bold 31px Georgia;letter-spacing:-2px}
+em,.logo span,small{color:var(--rust)}
+section,header,footer{border-top:1px solid var(--rule);padding-block:68px}
+header{display:grid;grid-template-columns:56% 44%;align-items:center}
+svg{width:100%;display:block;color:var(--ink)}
+h1,h2,h3{font:normal 40px/1.06 Georgia,serif;letter-spacing:-.045em;margin:0}
+h1{font-size:clamp(74px,8.8vw,114px);line-height:.93;margin:22px 0 26px}
+h2{font-size:clamp(40px,5vw,68px)}
+h3{font-size:32px}
+small{font: bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:.12em}
+p,li{color:#46565d;max-width:58ch}
+header p{font-size:19px;max-width:43ch;margin-bottom:30px}
+.btn{background:var(--ink);color:white;padding:13px 22px;border-radius:5px}
+.btn:hover{background:var(--rust);color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+article{padding:32px;background:#f0efe7;border-radius:8px;display:flex;flex-direction:column}
+article:nth-child(2),article:nth-child(3){background:#e7eeec}
+article a{display:flex;justify-content:space-between;gap:15px}
+article p{flex:1}
+article div{font-size:14px;font-weight:bold}
+.split{display:grid;grid-template-columns:40% 60%}
+ul{padding-left:20px}
+details{border-top:1px solid var(--rule);padding:15px 0}
+summary{cursor:pointer;font-weight:bold}
+#contact a.email{display:inline-block;font:normal clamp(16px,4vw,48px) Georgia;color:var(--rust);margin:24px 0}
+footer{padding:24px 0}
+@media(max-width:760px){
+header,.split,.grid{grid-template-columns:1fr;gap:28px}
+section,header{padding-block:44px}
+svg{width:78%;max-width:320px;margin:auto}
+nav .links a:nth-child(2){display:none}
+h1{font-size:17vw}
+article{padding:22px}
+h3{font-size:28px}
+header p{font-size:17px}
+.links{flex-wrap:wrap}
+.btn{padding:12px 16px}
+}
+</style></head>
+<body>
+<nav id="home"><a class="logo" href="#home" aria-label="Siddharth Dabhade">SD<span>.</span></a>
+<div class="links"><a href="#projects">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact ↗</a></div></nav>
+<main>
+<header><div><small>Full-stack developer</small>
+<h1>Siddharth<br><em>Dabhade</em></h1>
+<p>I build web applications with Java, Spring Boot and React, from browser-based coding tools to real-time chat.</p>
+<div class="links"><a class="btn" href="#projects">View my work ↓</a><a href="assets/Siddharth_Dabhade_Resume.pdf">Résumé (PDF) ↗</a></div></div>
+<svg viewBox="-265 -265 530 530" aria-hidden="true">
+<defs><ellipse id="ring" cx="116" rx="73" ry="150" transform="rotate(32 116 0)"/></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.15"><use href="#ring" transform="rotate(0.00)"/><use href="#ring" transform="rotate(4.74)"/><use href="#ring" transform="rotate(9.47)"/><use href="#ring" transform="rotate(14.21)"/><use href="#ring" transform="rotate(18.95)"/><use href="#ring" transform="rotate(23.68)"/><use href="#ring" transform="rotate(28.42)"/><use href="#ring" transform="rotate(33.16)"/><use href="#ring" transform="rotate(37.89)"/><use href="#ring" transform="rotate(42.63)"/><use href="#ring" transform="rotate(47.37)"/><use href="#ring" transform="rotate(52.11)"/><use href="#ring" transform="rotate(56.84)"/><use href="#ring" transform="rotate(61.58)"/><use href="#ring" transform="rotate(66.32)"/><use href="#ring" transform="rotate(71.05)"/><use href="#ring" transform="rotate(75.79)"/><use href="#ring" transform="rotate(80.53)"/><use href="#ring" transform="rotate(85.26)"/><use href="#ring" transform="rotate(90.00)"/><use href="#ring" transform="rotate(94.74)"/><use href="#ring" transform="rotate(99.47)"/><use href="#ring" transform="rotate(104.21)"/><use href="#ring" transform="rotate(108.95)"/><use href="#ring" transform="rotate(113.68)"/><use href="#ring" transform="rotate(118.42)"/><use href="#ring" transform="rotate(123.16)"/><use href="#ring" transform="rotate(127.89)"/><use href="#ring" transform="rotate(132.63)"/><use href="#ring" transform="rotate(137.37)"/><use href="#ring" transform="rotate(142.11)"/><use href="#ring" transform="rotate(146.84)"/><use href="#ring" transform="rotate(151.58)"/><use href="#ring" transform="rotate(156.32)"/><use href="#ring" transform="rotate(161.05)"/><use href="#ring" transform="rotate(165.79)"/><use href="#ring" transform="rotate(170.53)"/><use href="#ring" transform="rotate(175.26)"/><use href="#ring" transform="rotate(180.00)"/><use href="#ring" transform="rotate(184.74)"/><use href="#ring" transform="rotate(189.47)"/><use href="#ring" transform="rotate(194.21)"/><use href="#ring" transform="rotate(198.95)"/><use href="#ring" transform="rotate(203.68)"/><use href="#ring" transform="rotate(208.42)"/><use href="#ring" transform="rotate(213.16)"/><use href="#ring" transform="rotate(217.89)"/><use href="#ring" transform="rotate(222.63)"/><use href="#ring" transform="rotate(227.37)"/><use href="#ring" transform="rotate(232.11)"/><use href="#ring" transform="rotate(236.84)"/><use href="#ring" transform="rotate(241.58)"/><use href="#ring" transform="rotate(246.32)"/><use href="#ring" transform="rotate(251.05)"/><use href="#ring" transform="rotate(255.79)"/><use href="#ring" transform="rotate(260.53)"/><use href="#ring" transform="rotate(265.26)"/><use href="#ring" transform="rotate(270.00)"/><use href="#ring" transform="rotate(274.74)"/><use href="#ring" transform="rotate(279.47)"/><use href="#ring" transform="rotate(284.21)"/><use href="#ring" transform="rotate(288.95)"/><use href="#ring" transform="rotate(293.68)"/><use href="#ring" transform="rotate(298.42)"/><use href="#ring" transform="rotate(303.16)"/><use href="#ring" transform="rotate(307.89)"/><use href="#ring" transform="rotate(312.63)"/><use href="#ring" transform="rotate(317.37)"/><use href="#ring" transform="rotate(322.11)"/><use href="#ring" transform="rotate(326.84)"/><use href="#ring" transform="rotate(331.58)"/><use href="#ring" transform="rotate(336.32)"/><use href="#ring" transform="rotate(341.05)"/><use href="#ring" transform="rotate(345.79)"/><use href="#ring" transform="rotate(350.53)"/><use href="#ring" transform="rotate(355.26)"/></g>
+<path fill="#ae512e" d="M0 -32 Q3 -3 32 0 Q3 3 0 32 Q-3 3 -32 0 Q-3 -3 0 -32"/></svg>
 </header>
-
-<!-- ===== Hero Section ===== -->
-<section id="home" class="relative min-h-screen flex items-center justify-center px-5 sm:px-8 pt-28 pb-16">
-  <div class="max-w-6xl w-full mx-auto grid md:grid-cols-2 gap-12 items-center">
-    <div data-aos="fade-right" data-aos-duration="800">
-      <h1 class="font-poppins font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-tight text-white mb-4">
-        Hi, I'm <span class="text-gradient">Siddharth Dabhade</span>
-      </h1>
-      <h2 class="text-xl sm:text-2xl text-slate-300 font-medium mb-6">
-        <span id="typed-text" class="text-secondary"></span><span class="cursor">|</span>
-      </h2>
-      <p class="text-slate-400 leading-relaxed mb-8 max-w-xl">
-        Full-Stack Developer with hands-on experience building scalable web applications using
-        Java, Spring Boot, ReactJS, Node.js, and MySQL. Proficient in designing RESTful APIs,
-        crafting responsive UIs, and shipping production-ready projects &mdash; including a Learning
-        Management System with an integrated code compiler and a real-time chat application.
-      </p>
-      <div class="flex flex-wrap gap-4 mb-8">
-        <a href="#projects" class="px-6 py-3 rounded-full bg-primary hover:bg-indigo-500 text-white font-semibold transition shadow-glow">
-          <i class="fa-solid fa-diagram-project mr-2"></i>View Projects
-        </a>
-        <a href="#contact" class="px-6 py-3 rounded-full border border-slate-600 hover:border-secondary hover:text-secondary text-white font-semibold transition">
-          <i class="fa-solid fa-paper-plane mr-2"></i>Get In Touch
-        </a>
-      </div>
-      <div class="flex items-center gap-5 text-2xl text-slate-400">
-        <a href="https://github.com/Siddabhade2003" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon"><i class="fa-brands fa-github"></i></a>
-        <a href="https://linkedin.com/in/siddharthdabhade1203" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="mailto:siddharthdabhade415@gmail.com" aria-label="Email" class="social-icon"><i class="fa-solid fa-envelope"></i></a>
-      </div>
-    </div>
-
-    <div class="relative flex justify-center" data-aos="fade-left" data-aos-duration="800">
-      <div class="avatar-ring">
-        <div class="avatar-inner font-poppins">
-          <span class="text-6xl sm:text-7xl font-extrabold text-white">SD</span>
-        </div>
-      </div>
-      <div class="floating-card card-1">
-        <i class="fa-brands fa-java text-2xl text-orange-400"></i>
-        <span>Java</span>
-      </div>
-      <div class="floating-card card-2">
-        <i class="fa-brands fa-react text-2xl text-cyan-400"></i>
-        <span>ReactJS</span>
-      </div>
-      <div class="floating-card card-3">
-        <i class="fa-solid fa-leaf text-2xl text-green-400"></i>
-        <span>Spring Boot</span>
-      </div>
-      <div class="floating-card card-4">
-        <i class="fa-brands fa-python text-2xl text-yellow-400"></i>
-        <span>Python</span>
-      </div>
-      <div class="floating-card card-5">
-        <i class="fa-brands fa-node-js text-2xl text-lime-400"></i>
-        <span>Node.js</span>
-      </div>
-    </div>
-  </div>
-
-  <a href="#about" class="scroll-down" aria-label="Scroll down">
-    <i class="fa-solid fa-chevron-down"></i>
-  </a>
-</section>
-
-<!-- ===== About Section ===== -->
-<section id="about" class="section-padding">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8">
-    <div class="section-heading" data-aos="fade-up">
-      <h2 class="section-title">About Me</h2>
-    </div>
-
-    <div class="max-w-3xl mx-auto">
-      <div class="space-y-5 text-slate-400 leading-relaxed text-center" data-aos="fade-up" data-aos-delay="100">
-        <p>
-          I'm a passionate Full-Stack Developer.
-          I specialize in building scalable, production-ready web applications using
-          <strong class="text-white">Java, Spring Boot, ReactJS, Node.js, and MySQL.</strong>
-        </p>
-        <p>
-          My experience spans designing RESTful APIs, developing responsive user interfaces, and
-          collaborating in Agile teams. I've built real projects that solve real problems &mdash; from a
-          Learning Management System with an in-browser code compiler to a real-time MERN stack chat
-          application.
-        </p>
-        <p>
-          I'm also comfortable with <strong class="text-white">Git, Docker, CI/CD pipelines, and Google
-          Cloud Platform (GCP)</strong>, and I actively leverage AI-assisted tools like ChatGPT, GitHub
-          Copilot, Claude and the OpenAI API to write cleaner, more efficient code faster.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4 pt-4">
-          <div class="info-chip"><i class="fa-solid fa-envelope text-primary"></i> Email Me</div>
-          <div class="info-chip"><i class="fa-solid fa-language text-primary"></i> EN / HI / MR</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Skills Section ===== -->
-<section id="skills" class="section-padding bg-darker/40">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8">
-    <div class="section-heading" data-aos="fade-up">
-      <h2 class="section-title">Technical Skills</h2>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="skill-card" data-aos="fade-up" data-aos-delay="0">
-        <div class="skill-icon"><i class="fa-solid fa-server"></i></div>
-        <h3>Primary Stack</h3>
-        <ul>
-          <li>Java</li><li>Spring Boot</li><li>REST APIs</li><li>MySQL</li>
-        </ul>
-      </div>
-      <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
-        <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
-        <h3>Backend</h3>
-        <ul>
-          <li>Node.js</li><li>JPA</li><li>Hibernate</li><li>Microservices</li>
-        </ul>
-      </div>
-      <div class="skill-card" data-aos="fade-up" data-aos-delay="200">
-        <div class="skill-icon"><i class="fa-solid fa-display"></i></div>
-        <h3>Frontend</h3>
-        <ul>
-          <li>ReactJS</li><li>HTML/CSS</li><li>JavaScript</li><li>Bootstrap</li>
-        </ul>
-      </div>
-      <div class="skill-card" data-aos="fade-up" data-aos-delay="300">
-        <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
-        <h3>Languages</h3>
-        <ul>
-          <li>Java</li><li>Python</li><li>JavaScript</li><li>PHP</li><li>Kotlin</li>
-        </ul>
-      </div>
-      <div class="skill-card" data-aos="fade-up" data-aos-delay="0">
-        <div class="skill-icon"><i class="fa-solid fa-mobile-screen"></i></div>
-        <h3>Mobile</h3>
-        <ul>
-          <li>Flutter</li><li>Dart</li><li>BLoC</li>
-        </ul>
-      </div>
-      <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
-        <div class="skill-icon"><i class="fa-solid fa-toolbox"></i></div>
-        <h3>Tools & DevOps</h3>
-        <ul>
-          <li>Git</li><li>Maven</li><li>JUnit</li><li>Docker</li><li>CI/CD</li><li>GCP</li><li>Linux</li>
-        </ul>
-      </div>
-      <div class="skill-card" data-aos="fade-up" data-aos-delay="200">
-        <div class="skill-icon"><i class="fa-solid fa-robot"></i></div>
-        <h3>AI Skills</h3>
-        <ul>
-          <li>Prompt Engineering</li><li>ChatGPT / Copilot / Claude</li><li>OpenAI API</li>
-        </ul>
-      </div>
-      <div class="skill-card" data-aos="fade-up" data-aos-delay="300">
-        <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
-        <h3>Databases</h3>
-        <ul>
-          <li>MySQL</li><li>MongoDB</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Experience Section ===== -->
-<section id="experience" class="section-padding">
-  <div class="max-w-4xl mx-auto px-5 sm:px-8">
-    <div class="section-heading" data-aos="fade-up">
-      <h2 class="section-title">Work Experience</h2>
-    </div>
-
-    <div class="timeline">
-      <div class="timeline-item" data-aos="fade-up">
-        <div class="timeline-dot"><i class="fa-solid fa-briefcase"></i></div>
-        <div class="timeline-content">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h3 class="text-lg font-semibold text-white">Web Development Intern</h3>
-            <span class="timeline-date">Oct 2025 &ndash; Jan 2026</span>
-          </div>
-          <p class="text-secondary font-medium mb-3">Zymo Car Rental</p>
-          <ul class="exp-list">
-            <li>Improved website load performance by <strong>25%</strong> by optimizing frontend assets and reducing unnecessary API calls</li>
-            <li>Resolved <strong>15+</strong> critical bugs, improving application stability and reducing production issues</li>
-            <li>Deployed and managed applications on Google Cloud Platform (GCP) ensuring <strong>99% uptime</strong> during testing phase</li>
-            <li>Developed an AI-powered chatbot handling basic queries, reducing manual support effort by <strong>20%</strong></li>
-            <li>Contributed to iOS mobile application development, assisting in feature implementation and testing</li>
-            <li>Collaborated in an Agile team using Git and CI/CD practices for faster release cycles</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Projects Section ===== -->
-<section id="projects" class="section-padding bg-darker/40">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8">
-    <div class="section-heading" data-aos="fade-up">
-      <h2 class="section-title">Featured Projects</h2>
-    </div>
-
-    <div class="grid sm:grid-cols-2 gap-8">
-
-      <!-- Project 1 -->
-      <article class="project-card" data-aos="fade-up">
-        <div class="project-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-        <h3>Learning Management System with Compiler</h3>
-        <p>Full-stack LMS supporting 5+ course categories with an integrated in-browser compiler for C, C++, Java and Python.</p>
-        <ul class="project-points">
-          <li>Built REST APIs using Spring Boot improving modularity &amp; handling multiple requests efficiently</li>
-          <li>Designed backend structure for course &amp; user management, improving scalability</li>
-          <li>Enabled in-browser code execution, reducing dependency on external IDEs</li>
-        </ul>
-        <div class="tech-tags">
-          <span>Java</span><span>Spring Boot</span><span>ReactJS</span><span>MySQL</span>
-        </div>
-        <a href="https://github.com/Siddabhade2003/LMS" target="_blank" rel="noopener" class="project-link">
-          <i class="fa-brands fa-github"></i> View Code
-        </a>
-      </article>
-
-      <!-- Project 2 -->
-      <article class="project-card" data-aos="fade-up" data-aos-delay="100">
-        <div class="project-icon"><i class="fa-solid fa-comments"></i></div>
-        <h3>Real-Time Chat Application</h3>
-        <p>Real-time chat application supporting concurrent users with instant messaging and emojis, built on the MERN stack.</p>
-        <ul class="project-points">
-          <li>Integrated Firebase enabling low-latency message delivery</li>
-          <li>Built a scalable backend using MERN stack architecture</li>
-          <li>Improved UI responsiveness and reduced message delay for better UX</li>
-        </ul>
-        <div class="tech-tags">
-          <span>MongoDB</span><span>Express.js</span><span>ReactJS</span><span>Node.js</span><span>Firebase</span>
-        </div>
-        <a href="https://github.com/Siddabhade2003/Chat-App" target="_blank" rel="noopener" class="project-link">
-          <i class="fa-brands fa-github"></i> View Code
-        </a>
-      </article>
-
-      <!-- Project 3 -->
-      <article class="project-card" data-aos="fade-up">
-        <div class="project-icon"><i class="fa-solid fa-list-check"></i></div>
-        <h3>Flutter Todo App</h3>
-        <p>Cross-platform mobile Todo application built with Flutter, featuring efficient state management.</p>
-        <ul class="project-points">
-          <li>Implemented BLoC state management for efficient state handling</li>
-          <li>Enabled task creation, completion tracking, and deletion</li>
-          <li>Designed light and dark mode improving usability and user experience</li>
-        </ul>
-        <div class="tech-tags">
-          <span>Flutter</span><span>Dart</span><span>BLoC</span>
-        </div>
-        <a href="https://github.com/Siddabhade2003/Flutter-Assignment" target="_blank" rel="noopener" class="project-link">
-          <i class="fa-brands fa-github"></i> View Code
-        </a>
-      </article>
-
-      <!-- Project 4 -->
-      <article class="project-card" data-aos="fade-up" data-aos-delay="100">
-        <div class="project-icon"><i class="fa-solid fa-note-sticky"></i></div>
-        <h3>Notes Management System</h3>
-        <p>A system for creating, organizing, and managing notes with structured backend support for reliable data handling.</p>
-        <ul class="project-points">
-          <li>Designed CRUD functionality for creating, updating, and deleting notes</li>
-          <li>Implemented structured data storage for efficient retrieval</li>
-          <li>Focused on clean, maintainable code architecture</li>
-        </ul>
-        <div class="tech-tags">
-          <span>Java</span><span>Spring Boot</span><span>MySQL</span>
-        </div>
-        <a href="https://github.com/Siddabhade2003/Notes-Management-System" target="_blank" rel="noopener" class="project-link">
-          <i class="fa-brands fa-github"></i> View Code
-        </a>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== Certifications Section ===== -->
-<section id="certifications" class="section-padding bg-darker/40">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8">
-    <div class="section-heading" data-aos="fade-up">
-      <h2 class="section-title">Certifications</h2>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="cert-card" data-aos="zoom-in" data-aos-delay="0">
-        <i class="fa-solid fa-certificate"></i>
-        <p>Java Spring Framework 6 with Spring Boot 3</p>
-        <span>Udemy</span>
-      </div>
-      <div class="cert-card" data-aos="zoom-in" data-aos-delay="50">
-        <i class="fa-solid fa-certificate"></i>
-        <p>Spring Framework for Java Development</p>
-        <span>Coursera</span>
-      </div>
-      <div class="cert-card" data-aos="zoom-in" data-aos-delay="100">
-        <i class="fa-solid fa-certificate"></i>
-        <p>Generative AI Foundations</p>
-        <span>UpGrad Microsoft</span>
-      </div>
-      <div class="cert-card" data-aos="zoom-in" data-aos-delay="150">
-        <i class="fa-solid fa-certificate"></i>
-        <p>Software Engineering Virtual Experience</p>
-        <span>JPMorgan Chase & Co. (Forage)</span>
-      </div>
-      <div class="cert-card" data-aos="zoom-in" data-aos-delay="200">
-        <i class="fa-solid fa-certificate"></i>
-        <p>Oracle Certified AI Foundations Associate</p>
-        <span>Oracle</span>
-      </div>
-      <div class="cert-card" data-aos="zoom-in" data-aos-delay="250">
-        <i class="fa-solid fa-certificate"></i>
-        <p>Oracle Cloud Infrastructure DevOps Professional</p>
-        <span>Oracle &middot; 2025</span>
-      </div>
-    </div>
-
-    <!-- Achievements -->
-    <div class="section-heading mt-16" data-aos="fade-up">
-      <h2 class="section-title">Achievements</h2>
-    </div>
-    <div class="grid sm:grid-cols-2 gap-5">
-      <div class="achieve-card" data-aos="fade-up">
-        <i class="fa-solid fa-file-lines"></i>
-        <p>Published research paper: &ldquo;The Role of AI in Smart Home Devices&rdquo;</p>
-      </div>
-      <div class="achieve-card" data-aos="fade-up" data-aos-delay="50">
-        <i class="fa-brands fa-google"></i>
-        <p>Selected as Google Student Ambassador</p>
-      </div>
-      <div class="achieve-card" data-aos="fade-up" data-aos-delay="100">
-        <i class="fa-solid fa-people-group"></i>
-        <p>Campus Ambassador for Tech Mindsparc Innovation</p>
-      </div>
-      <div class="achieve-card" data-aos="fade-up" data-aos-delay="150">
-        <i class="fa-solid fa-calendar-check"></i>
-        <p>Event Operations Assistant at VistarTechFest</p>
-      </div>
-      <div class="achieve-card sm:col-span-2" data-aos="fade-up" data-aos-delay="200">
-        <i class="fa-solid fa-globe"></i>
-        <p>Hosted an International Research Conference</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Contact Section ===== -->
-<section id="contact" class="section-padding">
-  <div class="max-w-5xl mx-auto px-5 sm:px-8">
-    <div class="section-heading" data-aos="fade-up">
-      <h2 class="section-title">Get In Touch</h2>
-      <p class="text-slate-400 max-w-xl mx-auto mt-3">
-        Have an opportunity, project idea, or just want to say hi? My inbox is always open.
-      </p>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-10">
-      <div class="space-y-5" data-aos="fade-right">
-        <a href="mailto:siddharthdabhade415@gmail.com" class="contact-item">
-          <i class="fa-solid fa-envelope"></i>
-          <div>
-            <span class="contact-label">Email</span>
-            <span class="contact-value">siddharthdabhade415@gmail.com</span>
-          </div>
-        </a>
-        <div class="contact-item">
-          <i class="fa-brands fa-github"></i>
-          <div>
-            <span class="contact-label">GitHub</span>
-            <a href="https://github.com/Siddabhade2003" target="_blank" rel="noopener" class="contact-value hover:text-secondary">github.com/Siddabhade2003</a>
-          </div>
-        </div>
-        <div class="contact-item">
-          <i class="fa-brands fa-linkedin"></i>
-          <div>
-            <span class="contact-label">LinkedIn</span>
-            <a href="https://linkedin.com/in/siddharthdabhade1203" target="_blank" rel="noopener" class="contact-value hover:text-secondary">linkedin.com/in/siddharthdabhade1203</a>
-          </div>
-        </div>
-      </div>
-
-      <form class="contact-form" data-aos="fade-left" onsubmit="return false;">
-        <div class="mb-4">
-          <label for="name" class="form-label">Your Name</label>
-          <input type="text" id="name" required placeholder="John Doe" class="form-input">
-        </div>
-        <div class="mb-4">
-          <label for="email" class="form-label">Your Email</label>
-          <input type="email" id="email" required placeholder="john@example.com" class="form-input">
-        </div>
-        <div class="mb-4">
-          <label for="message" class="form-label">Message</label>
-          <textarea id="message" required rows="4" placeholder="Tell me about your project or opportunity..." class="form-input"></textarea>
-        </div>
-        <button type="submit" id="contactSubmit" class="w-full py-3 rounded-full bg-primary hover:bg-indigo-500 text-white font-semibold transition shadow-glow">
-          <i class="fa-solid fa-paper-plane mr-2"></i>Send via Email
-        </button>
-        <p class="text-xs text-slate-500 mt-3 text-center">This opens your email client addressed to Siddharth &mdash; no data is stored.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Footer ===== -->
-<footer class="border-t border-white/10 py-8">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-    <p>&copy; <span id="year"></span> Siddharth Dabhade. All rights reserved.</p>
-    <div class="flex items-center gap-5 text-lg">
-      <a href="https://github.com/Siddabhade2003" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-github"></i></a>
-      <a href="https://linkedin.com/in/siddharthdabhade1203" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-linkedin"></i></a>
-      <a href="mailto:siddharthdabhade415@gmail.com" class="social-icon"><i class="fa-solid fa-envelope"></i></a>
-    </div>
-  </div>
-</footer>
-
-<!-- Back to top -->
-<a href="#home" id="backToTop" class="back-to-top" aria-label="Back to top">
-  <i class="fa-solid fa-arrow-up"></i>
-</a>
-
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<script src="js/main.js"></script>
-</body>
-</html>
+<section id="projects"><h2>Selected <em>work</em></h2><div class="grid">
+<article><small>01 &nbsp; / &nbsp; GitHub</small><br><h3><a href="https://github.com/Siddabhade2003/LMS">Learning platform<span>↗</span></a></h3><p>Students can run C, C++, Java and Python in the browser while working through courses. I built the REST APIs for course and user management.</p><div>Java · Spring Boot · React · MySQL</div></article>
+<article><small>02 &nbsp; / &nbsp; GitHub</small><br><h3><a href="https://github.com/Siddabhade2003/Chat-App">Real-time chat<span>↗</span></a></h3><p>A messaging app where multiple users can exchange messages and emoji in real time. I integrated Firebase for message delivery.</p><div>MongoDB · Express · React · Node.js · Firebase</div></article>
+<article><small>03 &nbsp; / &nbsp; GitHub</small><br><h3><a href="https://github.com/Siddabhade2003/Flutter-Assignment">Task planner<span>↗</span></a></h3><p>A mobile app for adding, completing and removing tasks. I used BLoC to manage task state across light and dark themes.</p><div>Flutter · Dart · BLoC</div></article>
+<article><small>04 &nbsp; / &nbsp; GitHub</small><br><h3><a href="https://github.com/Siddabhade2003/Notes-Management-System">Notes manager<span>↗</span></a></h3><p>A Spring Boot application for storing, editing and retrieving notes through a REST API backed by MySQL.</p><div>Java · Spring Boot · MySQL</div></article>
+</div></section>
+<section class="split" id="experience"><h2>Experience</h2><div>
+<small>Oct 2025 – Jan 2026</small><h3>Zymo Car Rental</h3>
+<p><strong>Web Development Intern</strong></p>
+<ul><li>Improved page load performance by 25% by optimizing frontend assets and removing redundant API calls.</li>
+<li>Fixed more than 15 critical bugs and helped implement and test iOS features.</li>
+<li>Built a chatbot for routine questions that reduced manual support work by 20%.</li>
+<li>Managed deployments on Google Cloud with 99% uptime during testing.</li></ul></div></section>
+<section id="about" class="split"><h2>About <em>me</em></h2><div>
+<h3>From API to interface</h3>
+<p>I work across the stack, designing REST APIs, organizing data and building responsive interfaces. I also develop mobile apps with Flutter. I speak English, Hindi and Marathi.</p>
+<details id="skills"><summary>Technical skills</summary>
+<p>Backend · Java, Spring Boot, JPA, Hibernate, microservices, Node.js, Python, PHP, MySQL and MongoDB</p>
+<p>Web and mobile · JavaScript, React, HTML, CSS, Bootstrap, Kotlin, Flutter, Dart and BLoC</p>
+<p>Tools · Git, Maven, JUnit, Docker, CI/CD, Google Cloud, Linux, OpenAI API, ChatGPT, Copilot and Claude</p></details>
+<details id="certifications"><summary>Certifications and training</summary><ul>
+<li>Oracle Certified AI Foundations Associate</li><li>Oracle Cloud Infrastructure DevOps Professional (2025)</li>
+<li>Java Spring Framework 6 with Spring Boot 3 · Udemy</li><li>Spring Framework for Java Development · Coursera</li><li>Generative AI Foundations · upGrad Microsoft</li><li>Software Engineering Virtual Experience · JPMorgan Chase &amp; Co. via Forage</li></ul></details>
+<details><summary>Research and community</summary><p>I published “The Role of AI in Smart Home Devices” and hosted an international research conference. I was selected as a Google Student Ambassador and served as a campus ambassador for Tech Mindsparc Innovation and an event operations assistant at VistarTechFest.</p></details></div></section>
+<section id="contact"><h2>Get in <em>touch</em></h2>
+<a class="email" href="mailto:siddharthdabhade415@gmail.com">siddharthdabhade415@gmail.com ↗</a>
+<div class="links"><a href="https://github.com/Siddabhade2003">GitHub ↗</a><a href="https://linkedin.com/in/siddharthdabhade1203">LinkedIn ↗</a></div></section>
+</main><footer>© Siddharth Dabhade<a href="#home">Back to top ↑</a></footer></body></html>
